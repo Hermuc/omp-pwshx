@@ -1,0 +1,31 @@
+# NOTICE — third-party code attribution
+
+This package is MIT-licensed (see LICENSE). Its `lib/core/` rule engine and
+parts of the tool schema / renderer are derived from dsh-pwshx, which itself
+contains code derived from the following MIT-licensed projects.
+
+## 1. dsh-pwshx
+
+- Source: https://github.com/sryimnoob123/dsh-tool-pwsh-safe (dsh-pwshx 0.2.0)
+- License: MIT — Copyright (c) 2026 dsh-tool-pwsh-safe-plus contributors
+- Used in: `lib/core/*` (fixer, rules, pscheck, herestring, text, checkgate,
+  danger-gate, shell-target, prompt), `lib/tool/schema.ts`, `lib/omp/render.ts`
+  (ported from `lib/dsh/render.js`), and the tool pipeline structure.
+
+## 2. powershell-fix
+
+- Source: https://github.com/GuTianshuo/powershell-fix
+- License: MIT — Copyright (c) 2026 GuTianshuo
+- Used in: `lib/core/rules.js`, `lib/core/fixer.js` (via dsh-pwshx).
+
+## 3. @chaggle/dsh-powershell-check
+
+- Source: https://github.com/chaggle/dsh-powershell-check
+- License: MIT — Copyright (c) 2026 chaggle
+- Used in: `lib/core/pscheck*.js` (via dsh-pwshx).
+
+## 4. dsh-tool-pwsh-safe
+
+- Source: https://github.com/sryimnoob123/dsh-tool-pwsh-safe
+- License: MIT — Copyright (c) 2026 dsh-desktop contributors
+- Used in: tool schema shape and base64 invocation design (via dsh-pwshx).

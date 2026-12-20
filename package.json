@@ -1,0 +1,42 @@
+{
+  "name": "omp-pwshx",
+  "version": "0.1.0",
+  "description": "omp 版 pwshx：pwsh_safe 工具（auto-fix + pscheck + danger-gate + base64 执行）与 PowerShell 7 探测。衍生自 dsh-pwshx（MIT）。",
+  "type": "module",
+  "omp": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "settings": {
+      "fixLevel": {
+        "type": "enum",
+        "values": [
+          "safe",
+          "full",
+          "off"
+        ],
+        "default": "safe",
+        "env": "OMP_PWSHX_FIX_LEVEL",
+        "description": "自动修复强度：safe 仅安全修复，full 全量修复，off 关闭自动修复。"
+      },
+      "checkMode": {
+        "type": "enum",
+        "values": [
+          "block",
+          "warn",
+          "off"
+        ],
+        "default": "block",
+        "env": "OMP_PWSHX_CHECK_MODE",
+        "description": "PowerShell 坑位检查：block 命中阻断级规则时拒绝执行，warn 仅告警，off 关闭检查。"
+      },
+      "overridePath": {
+        "type": "string",
+        "default": "",
+        "env": "OMP_PWSHX_PATH",
+        "description": "手动指定 pwsh.exe 路径；留空则自动探测 PowerShell 7。"
+      }
+    }
+  },
+  "license": "MIT"
+}
