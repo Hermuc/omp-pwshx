@@ -1,9 +1,9 @@
 /**
  * PowerShell 7 探测与版本读取。
- * 纯 Node 实现（existsSync / PATH 扫描），不依赖宿主服务，便于单测与移植。
+ * 纯 Node 实现（statSync / lstatSync 与 PATH 扫描），不依赖宿主服务，便于单测与移植。
  */
 
-import { statSync } from "node:fs";
+import { lstatSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const MINIMUM_MAJOR = 7;
@@ -56,7 +56,16 @@ export function resolvePwshPath(overridePath, env = process.env) {
     try {
       return statSync(p).isFile();
     } catch {
-      return false;
+      // Windows App Execution Aliases (the MSIX pwsh stub in
+      // %LOCALAPPDATA%\Microsoft\WindowsApps) are zero-byte reparse points
+      // whose stat can fail (EACCES) although the path is executable. lstat
+      // still sees the link itself, so accept it here; probeVersion() then
+      // verifies the binary actually runs.
+      try {
+        return lstatSync(p).isSymbolicLink();
+      } catch {
+        return false;
+      }
     }
   };
   if (typeof overridePath === "string" && overridePath.trim().length > 0) {
